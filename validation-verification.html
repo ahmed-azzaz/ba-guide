@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Validation vs Verification | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Foundations</span>
+      <h1>Validation vs Verification</h1>
+      <p class="subtitle">Two short questions that are easy to mix up &mdash; and mixing them up is exactly how ambiguous requirements survive all the way to UAT.</p>
+    </header>
+
+    <table>
+      <tr><th>Term</th><th>Question it answers</th></tr>
+      <tr><td><strong>Verification</strong></td><td>Are we building it right? (Does the output conform to the specification?)</td></tr>
+      <tr><td><strong>Validation</strong></td><td>Are we building the right thing? (Does the output actually meet the business need?)</td></tr>
+    </table>
+
+    <h2>Why the distinction matters</h2>
+    <p>A feature can pass every verification check &mdash; it matches the spec exactly &mdash; and still fail validation if the spec itself was wrong or ambiguous. Relying only on verification lets a misunderstood requirement travel all the way through design and build before anyone notices.</p>
+
+    <h2>Iterative / incremental validation</h2>
+    <p>Instead of validating everything at the end, validate in small batches throughout the project:</p>
+    <ul class="plain">
+      <li><strong>Reviews</strong> with stakeholders at natural checkpoints, not only at sign-off.</li>
+      <li><strong>Prototypes and wireframes</strong> to confirm understanding before a single line of code is written.</li>
+      <li><strong>Testable acceptance criteria</strong> attached to every requirement, so "done" has an unambiguous definition.</li>
+    </ul>
+
+    <div class="callout takeaway">
+      <span class="label">Key idea</span>
+      <p>"Fail early, fail cheap." Catching a misunderstood requirement in a wireframe review costs a conversation. Catching the same misunderstanding in UAT costs a rebuild.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="decomposition-dependencies.html">&larr; Decomposition &amp; Dependency Mapping</a>
+      <a href="traceability-rtm.html">Next: Traceability &amp; RTM &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

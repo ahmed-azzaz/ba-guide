@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Traceability &amp; RTM | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Foundations</span>
+      <h1>Traceability &amp; the Requirements Traceability Matrix</h1>
+      <p class="subtitle">Linking every requirement to where it came from and to everything it produces.</p>
+    </header>
+
+    <h2>The Requirements Traceability Matrix (RTM)</h2>
+    <p>An RTM connects every requirement backward to its source and forward to its outputs (user stories, test cases, status).</p>
+
+    <table>
+      <tr><th>Req ID</th><th>Requirement</th><th>Source</th><th>User Story</th><th>Test Case</th><th>Priority</th><th>Status</th></tr>
+      <tr><td>REQ-01</td><td>Submit renewal request</td><td>Licensing regulation</td><td>US-12</td><td>TC-05</td><td>Must</td><td>Approved</td></tr>
+      <tr><td>REQ-02</td><td>Verify social-insurance subscription</td><td>Compliance/GOSI-style decision</td><td>US-14</td><td>TC-08</td><td>Must</td><td>In development</td></tr>
+      <tr><td>REQ-03</td><td>Electronic payment</td><td>Fee policy</td><td>US-19</td><td>TC-11</td><td>Should</td><td>Approved</td></tr>
+    </table>
+
+    <h2>Two directions of traceability</h2>
+    <ul class="plain">
+      <li><strong>Backward traceability</strong> &mdash; every requirement is linked to a source (a regulation, a policy decision, a stakeholder ask). This protects against scope creep: if a requirement has no defensible source, it shouldn't be in scope.</li>
+      <li><strong>Forward traceability</strong> &mdash; every requirement is linked to what implements and tests it. This proves coverage: every requirement gets built and every requirement gets tested.</li>
+    </ul>
+
+    <div class="callout takeaway">
+      <span class="label">Key idea</span>
+      <p>Backward traceability protects scope; forward traceability proves coverage. The single biggest practical payoff is <strong>impact analysis</strong>: when a policy or regulation changes, the RTM tells you instantly which requirements, user stories, and test cases are affected &mdash; instead of a manual, error-prone search.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="validation-verification.html">&larr; Validation vs Verification</a>
+      <a href="brd.html">Next: Business Requirements Document (BRD) &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

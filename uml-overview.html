@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UML Overview | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Modeling Tools</span>
+      <h1>UML Overview</h1>
+      <p class="subtitle">Unified Modeling Language is a family of 14 diagram types for modeling software systems, split into two families.</p>
+    </header>
+
+    <table>
+      <tr><th>Family</th><th>Diagram types</th><th>Typically owned by a Business Analyst</th></tr>
+      <tr>
+        <td><strong>Structural</strong> (the static shape of the system)</td>
+        <td>Class, Component, Deployment, Object, Package, Composite Structure, Profile</td>
+        <td><a href="class-diagram.html">Class</a> (to collaborate with architects)</td>
+      </tr>
+      <tr>
+        <td><strong>Behavioral</strong> (how the system behaves over time)</td>
+        <td>Use Case, Activity, Sequence, State Machine, Communication, Interaction Overview, Timing</td>
+        <td><a href="use-case-diagram.html">Use Case</a>, <a href="activity-diagram.html">Activity</a>, <a href="sequence-diagram.html">Sequence</a>, <a href="state-machine-diagram.html">State Machine</a></td>
+      </tr>
+    </table>
+
+    <h2>BPMN vs UML</h2>
+    <p><a href="bpmn.html">BPMN</a> models the business process &mdash; the sequence of human and system activities that deliver a business outcome. UML models the system itself &mdash; the software's structure and behavior. A single project typically uses both: BPMN for the process, UML for the system that automates parts of it.</p>
+
+    <div class="callout takeaway">
+      <span class="label">Key idea</span>
+      <p>A Business Analyst typically focuses on the behavioral diagrams &mdash; use case, activity, sequence, and state machine &mdash; because these describe user-facing and process-facing behavior. Structural diagrams (class, component, deployment) are usually owned by architects and developers, though a BA should be able to read them to collaborate effectively.</p>
+    </div>
+
+    <h2>The diagrams on this site</h2>
+    <div class="card-grid">
+      <a class="card" href="use-case-diagram.html"><h4>Use Case Diagram</h4><p>Actors and the functions available to them.</p></a>
+      <a class="card" href="state-machine-diagram.html"><h4>State Machine Diagram</h4><p>States and the events that move between them.</p></a>
+      <a class="card" href="class-diagram.html"><h4>Class Diagram</h4><p>Classes, attributes, operations, multiplicity.</p></a>
+      <a class="card" href="component-diagram.html"><h4>Component Diagram</h4><p>Software components and their dependencies.</p></a>
+      <a class="card" href="deployment-diagram.html"><h4>Deployment Diagram</h4><p>Physical nodes and deployed artifacts.</p></a>
+    </div>
+
+    <nav class="page-links">
+      <a href="bpmn.html">&larr; BPMN</a>
+      <a href="use-case-diagram.html">Next: Use Case Diagram &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

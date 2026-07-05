@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stakeholder Analysis | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Foundations</span>
+      <h1>Stakeholder Analysis</h1>
+      <p class="subtitle">Mendelow's Matrix (the Power/Interest grid) is the standard tool for deciding how much attention each stakeholder needs, and how.</p>
+    </header>
+
+    <h2>The Power/Interest grid</h2>
+    <table>
+      <tr><th></th><th>Low Interest</th><th>High Interest</th></tr>
+      <tr>
+        <td><strong>High Power</strong></td>
+        <td><strong>Keep Satisfied</strong> &mdash; e.g. senior management, regulatory/compliance authorities</td>
+        <td><strong>Manage Closely</strong> &mdash; e.g. the product sponsor, policy owners, licensing authorities</td>
+      </tr>
+      <tr>
+        <td><strong>Low Power</strong></td>
+        <td><strong>Monitor</strong> &mdash; e.g. peripheral partners, occasional users</td>
+        <td><strong>Keep Informed</strong> &mdash; e.g. end-user organizations, trainees, customer service / QA teams</td>
+      </tr>
+    </table>
+
+    <h3>How to use each quadrant</h3>
+    <ul class="plain">
+      <li><strong>Manage Closely</strong> &mdash; these stakeholders can block or approve the project and care deeply about the outcome. Involve them directly in decisions, not just status updates.</li>
+      <li><strong>Keep Satisfied</strong> &mdash; high power but low day-to-day interest. Keep them informed enough that they stay supportive, without burying them in detail they didn't ask for.</li>
+      <li><strong>Keep Informed</strong> &mdash; high interest but limited power to change direction. Regular, clear updates prevent rumor and resistance later (e.g. during rollout or UAT).</li>
+      <li><strong>Monitor</strong> &mdash; low power, low interest. Light-touch tracking is enough; over-investing here wastes engagement effort that the other three quadrants need.</li>
+    </ul>
+
+    <div class="callout takeaway">
+      <span class="label">Key idea</span>
+      <p>The grid is a living tool, not a one-time exercise. Stakeholders shift quadrants as a project evolves &mdash; a pilot user group might move from "Monitor" to "Keep Informed" once rollout begins, or a sponsor might move from "Manage Closely" to "Keep Satisfied" once the direction is locked in. Revisit the grid at each milestone.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="requirements-gathering.html">&larr; Requirements Gathering</a>
+      <a href="decomposition-dependencies.html">Next: Decomposition &amp; Dependency Mapping &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

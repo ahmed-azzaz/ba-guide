@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Use Case Diagram | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Modeling Tools &middot; UML</span>
+      <h1>Use Case Diagram</h1>
+      <p class="subtitle">The simplest UML diagram for scoping what a system does and for whom.</p>
+    </header>
+
+    <p>A use case diagram shows <strong>actors</strong> (people or external systems) connected to the <strong>use cases</strong> (functions) they use, all contained within a boundary representing the system.</p>
+
+    <h2>Relationships between use cases</h2>
+    <ul class="plain">
+      <li><strong>&laquo;include&raquo;</strong> &mdash; the base use case always triggers the included one (a mandatory sub-step, e.g. "Submit Renewal Request" always includes "Verify Applicant Identity").</li>
+      <li><strong>&laquo;extend&raquo;</strong> &mdash; the extending use case only runs under certain conditions (an optional variation, e.g. "Request Correction" extends "Review Documents" only when the documents are incomplete).</li>
+    </ul>
+
+    <div class="example">
+      <span class="label">Worked example &mdash; License Renewal System</span>
+      <p>Actors: <em>Establishment</em>, <em>Licensing Officer</em>, <em>Social Insurance Body</em> (external system).<br>
+      Use cases: "Submit Renewal Request" (includes "Verify Applicant Identity"), "Review Documents" (extended by "Request Correction"), "Check Subscription Status," "Issue License."</p>
+    </div>
+
+    <div class="callout takeaway">
+      <span class="label">When to use it</span>
+      <p>Use a use case diagram early, to agree on scope with stakeholders in plain terms, before writing detailed user stories or acceptance criteria.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="uml-overview.html">&larr; UML Overview</a>
+      <a href="state-machine-diagram.html">Next: State Machine Diagram &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

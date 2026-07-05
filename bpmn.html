@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BPMN | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Modeling Tools</span>
+      <h1>BPMN &mdash; Business Process Model and Notation</h1>
+      <p class="subtitle">The ISO-standard notation for modeling business processes precisely enough for developers and workflow engines to read directly.</p>
+    </header>
+
+    <p>BPMN (ISO/IEC 19510) is the internationally standardized notation for business processes. Because it's a formal standard, BPMN diagrams can be handed to developers &mdash; or fed directly into a workflow engine &mdash; without ambiguity.</p>
+
+    <h2>Core notation</h2>
+    <table>
+      <tr><th>Element</th><th>Meaning</th></tr>
+      <tr><td><strong>Events</strong> (circles)</td><td>Something that happens: start, intermediate, or end.</td></tr>
+      <tr><td><strong>Tasks</strong> (rounded rectangles)</td><td>A unit of work performed by a person or system.</td></tr>
+      <tr><td><strong>Gateways</strong> (diamonds)</td><td>A routing point &mdash; see below.</td></tr>
+      <tr><td><strong>Sequence / message flows</strong> (arrows)</td><td>Solid arrows show the order of activities within one participant; dashed arrows show messages passing between participants.</td></tr>
+      <tr><td><strong>Pools &amp; lanes</strong></td><td>Same idea as a <a href="swimlane-diagram.html">swimlane diagram</a>: pools separate participants/organizations, lanes separate roles within a pool.</td></tr>
+    </table>
+
+    <h2>Gateway types</h2>
+    <ul class="plain">
+      <li><strong>Exclusive gateway (&times;)</strong> &mdash; exactly one outgoing path is taken.</li>
+      <li><strong>Parallel gateway (+)</strong> &mdash; all outgoing paths are taken simultaneously.</li>
+      <li><strong>Inclusive gateway (O)</strong> &mdash; one or more outgoing paths are taken, based on conditions.</li>
+    </ul>
+
+    <div class="callout takeaway">
+      <span class="label">Key idea</span>
+      <p>BPMN is used because it is the ISO standard &mdash; precise enough that developers and workflow engines can read it directly. Gateways let you model exclusive, parallel, or inclusive routing without ambiguity, which a plain <a href="process-map.html">process map</a> cannot guarantee.</p>
+    </div>
+
+    <p>BPMN describes the business process itself; <a href="uml-overview.html">UML</a> describes the software system that supports it. See the UML overview for how the two relate.</p>
+
+    <nav class="page-links">
+      <a href="sequence-diagram.html">&larr; Sequence Diagram (UML)</a>
+      <a href="uml-overview.html">Next: UML Overview &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

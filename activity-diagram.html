@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activity Diagram (UML) | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Modeling Tools</span>
+      <h1>Activity Diagram (UML)</h1>
+      <p class="subtitle">A UML behavioral diagram for workflows that involve concurrency, conditional branches, or clearly-defined start/end points.</p>
+    </header>
+
+    <p>An activity diagram extends the idea of a plain flowchart with three UML-specific features:</p>
+    <ul class="plain">
+      <li><strong>Concurrency</strong> &mdash; a <em>fork</em> splits flow into parallel branches; a <em>join</em> synchronizes them back together.</li>
+      <li><strong>Guard conditions</strong> &mdash; conditions written in square brackets <code>[like this]</code> on a branch, stating exactly when that path is taken.</li>
+      <li><strong>Defined start/end nodes</strong> &mdash; explicit initial and final nodes, unlike an informal flowchart.</li>
+    </ul>
+    <p>It also supports <strong>partitions</strong>, which is UML's formal name for the same idea as swimlanes: grouping activities by who is responsible for them.</p>
+
+    <div class="example">
+      <span class="label">Worked example &mdash; License Renewal with Parallel Checks</span>
+      <div class="diagram-wrap">
+<img src="assets/img/activity-diagram.svg" alt="License renewal activity diagram with parallel checks" style="max-width:100%;height:auto">
+      </div>
+    </div>
+
+    <div class="callout takeaway">
+      <span class="label">When to use it</span>
+      <p>Reach for an activity diagram instead of a plain <a href="process-map.html">process map</a> specifically when there is concurrency to show &mdash; two checks that can run at the same time, for example. Add partitions only when responsibility hand-offs actually matter to the reader; otherwise a plain activity diagram is clearer.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="swimlane-diagram.html">&larr; Swimlane Diagram</a>
+      <a href="sequence-diagram.html">Next: Sequence Diagram (UML) &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

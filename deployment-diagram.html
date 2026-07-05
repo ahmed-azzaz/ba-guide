@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deployment Diagram | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Modeling Tools &middot; UML</span>
+      <h1>Deployment Diagram</h1>
+      <p class="subtitle">Shows the physical infrastructure a system runs on and how it is connected.</p>
+    </header>
+
+    <p>A deployment diagram represents <strong>nodes</strong> (physical devices or runtime environments, such as servers or user devices) and the <strong>artifacts</strong> deployed on them (such as a compiled application or a database instance), connected by communication paths.</p>
+
+    <div class="example">
+      <span class="label">Worked example &mdash; License Renewal System</span>
+      <p><strong>User Device</strong> (browser) &rarr; <strong>Application Server</strong> (hosts the Licensing Service artifact) &rarr; <strong>Database Server</strong> (hosts the licensing database artifact).</p>
+    </div>
+
+    <div class="callout takeaway">
+      <span class="label">When a BA needs this</span>
+      <p>Rarely owned by a BA, but worth understanding when a requirement has infrastructure implications &mdash; for example, a non-functional requirement about availability or response time during peak renewal season.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="component-diagram.html">&larr; Component Diagram</a>
+      <a href="data-model-erd.html">Next: Data Model (ERD) &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

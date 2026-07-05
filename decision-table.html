@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decision Table | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Modeling Tools</span>
+      <h1>Decision Table</h1>
+      <p class="subtitle">A grid that turns a complex business rule into every possible combination of conditions and outcomes &mdash; and proves nothing was missed.</p>
+    </header>
+
+    <p>A decision table lists every relevant condition as a row, every possible combination of those conditions as a column ("rule"), and the resulting action at the bottom of each column. Its main value is guaranteeing <strong>completeness</strong>: every combination of inputs is accounted for, including edge cases.</p>
+
+    <div class="example">
+      <span class="label">Worked example &mdash; License Renewal Rules</span>
+      <table>
+        <tr><th></th><th>R1</th><th>R2</th><th>R3</th><th>R4</th><th>R5 (simplified)</th></tr>
+        <tr><td>Commercial registration is active</td><td>Y</td><td>Y</td><td>Y</td><td>Y</td><td>N</td></tr>
+        <tr><td>Passed quality inspection</td><td>Y</td><td>Y</td><td>N</td><td>N</td><td>&mdash;</td></tr>
+        <tr><td>Fees paid</td><td>Y</td><td>N</td><td>Y</td><td>N</td><td>&mdash;</td></tr>
+        <tr><td><strong>Approve renewal</strong></td><td>X</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td><strong>Request correction</strong></td><td></td><td>X</td><td>X</td><td>X</td><td></td></tr>
+        <tr><td><strong>Reject</strong></td><td></td><td></td><td></td><td></td><td>X</td></tr>
+      </table>
+      <p><code>&mdash;</code> is a "don't-care" condition &mdash; the outcome doesn't depend on that condition's value. Rules with identical outcomes across a don't-care condition can be collapsed into one, which is how R5 absorbs several underlying combinations into a single rule.</p>
+    </div>
+
+    <h2>Why it matters</h2>
+    <ul class="plain">
+      <li><strong>Completeness check</strong> &mdash; count the possible combinations (2 conditions with 2 values each = 4 combinations, etc.) and confirm every one maps to a rule column. Nothing falls through a gap.</li>
+      <li><strong>Rule collapsing</strong> &mdash; don't-care conditions let you reduce the table to the minimum number of distinct rules, which also reduces the number of test cases needed later.</li>
+    </ul>
+
+    <div class="callout takeaway">
+      <span class="label">Key idea</span>
+      <p>Decision tables guarantee completeness &mdash; no case slips through &mdash; and they collapse cleanly to reduce the number of test cases needed to cover the logic.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="context-diagram.html">&larr; Context Diagram</a>
+      <a href="process-map.html">Next: Process Map &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

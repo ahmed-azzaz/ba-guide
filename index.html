@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Analysis Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Business Analysis</span>
+      <h1>Reference Guide</h1>
+      <p class="subtitle">A practical, topic-by-topic reference covering requirements gathering, stakeholder analysis, modeling tools, traceability, and prioritization techniques &mdash; each with a worked example.</p>
+    </header>
+
+    <div class="callout">
+      <span class="label">How this guide is organized</span>
+      <p>Every topic lives on its own page so you can jump straight to what you need. Most pages share one running case example &mdash; a <strong>license renewal system</strong> that integrates with external government-style entities (a social insurance body, a professional accreditation body, a quality/compliance body) and offers online payment and SMS notifications. Seeing the same scenario modeled with different tools makes it easy to compare them.</p>
+    </div>
+
+    <h2>Foundations</h2>
+    <div class="card-grid">
+      <a class="card" href="requirements-gathering.html"><h4>Requirements Gathering</h4><p>A 5-step approach to turning ambiguous requests into structured, traceable requirements.</p></a>
+      <a class="card" href="stakeholder-analysis.html"><h4>Stakeholder Analysis</h4><p>Mendelow's Power/Interest matrix and how to manage each quadrant.</p></a>
+      <a class="card" href="decomposition-dependencies.html"><h4>Decomposition & Dependency Mapping</h4><p>Breaking a complex domain into manageable, connected pieces.</p></a>
+      <a class="card" href="validation-verification.html"><h4>Validation vs Verification</h4><p>Two different questions that are easy to confuse &mdash; and why the difference matters.</p></a>
+      <a class="card" href="traceability-rtm.html"><h4>Traceability & RTM</h4><p>Linking every requirement to its source and its outputs.</p></a>
+    </div>
+
+    <h2>Deliverables</h2>
+    <div class="card-grid">
+      <a class="card" href="brd.html"><h4>Business Requirements Document (BRD)</h4><p>A use-case-driven BRD template: document structure, use-case specification table, and data-and-fields table, with a filled sample.</p></a>
+      <a class="card" href="user-stories.html"><h4>User Stories</h4><p>A detailed user-story template: role/goal/benefit, field tables, business rules, eligibility, and Given/When/Then scenarios.</p></a>
+    </div>
+
+    <h2>Modeling Tools</h2>
+    <div class="card-grid">
+      <a class="card" href="context-diagram.html"><h4>Context Diagram</h4><p>Fixing the system boundary and every external touchpoint.</p></a>
+      <a class="card" href="decision-table.html"><h4>Decision Table</h4><p>Guaranteeing complete coverage of business rule combinations.</p></a>
+      <a class="card" href="process-map.html"><h4>Process Map</h4><p>The plain sequence of steps and decisions in a process.</p></a>
+      <a class="card" href="swimlane-diagram.html"><h4>Swimlane Diagram</h4><p>Adding responsibility lanes to reveal hand-offs.</p></a>
+      <a class="card" href="activity-diagram.html"><h4>Activity Diagram (UML)</h4><p>Modeling concurrency with fork/join and guard conditions.</p></a>
+      <a class="card" href="sequence-diagram.html"><h4>Sequence Diagram (UML)</h4><p>The exact order of messages exchanged between systems.</p></a>
+      <a class="card" href="bpmn.html"><h4>BPMN</h4><p>The ISO standard notation for business processes.</p></a>
+      <a class="card" href="uml-overview.html"><h4>UML Overview</h4><p>The 14 UML diagram types and which ones a BA typically owns.</p></a>
+      <a class="card" href="use-case-diagram.html"><h4>Use Case Diagram</h4><p>Actors, use cases, and include/extend relationships.</p></a>
+      <a class="card" href="state-machine-diagram.html"><h4>State Machine Diagram</h4><p>The states an entity can be in and what triggers a transition.</p></a>
+      <a class="card" href="class-diagram.html"><h4>Class Diagram</h4><p>Classes, attributes, operations, and multiplicities.</p></a>
+      <a class="card" href="component-diagram.html"><h4>Component Diagram</h4><p>Software components, dependencies, and interfaces.</p></a>
+      <a class="card" href="deployment-diagram.html"><h4>Deployment Diagram</h4><p>Physical nodes, artifacts, and how they connect.</p></a>
+      <a class="card" href="data-model-erd.html"><h4>Data Model (ERD)</h4><p>Entities, keys, and cardinality across conceptual/logical/physical levels.</p></a>
+    </div>
+
+    <h2>Prioritization Techniques</h2>
+    <div class="card-grid">
+      <a class="card" href="prioritization-overview.html"><h4>Overview & Comparison</h4><p>Why the same backlog ranks differently depending on the technique.</p></a>
+      <a class="card" href="moscow.html"><h4>MoSCoW</h4><p>Must / Should / Could / Won't have.</p></a>
+      <a class="card" href="value-effort.html"><h4>Value vs Effort</h4><p>Quick Wins, Big Bets, and what to avoid.</p></a>
+      <a class="card" href="kano.html"><h4>Kano Model</h4><p>Basic, Performance, and Delighter features.</p></a>
+      <a class="card" href="wsjf.html"><h4>WSJF</h4><p>Weighted Shortest Job First &mdash; ranking by cost of delay divided by size.</p></a>
+      <a class="card" href="cost-of-delay.html"><h4>Cost of Delay</h4><p>Quantifying what waiting actually costs.</p></a>
+      <a class="card" href="weighted-scoring.html"><h4>Weighted Scoring</h4><p>Ranking items against custom, weighted criteria.</p></a>
+      <a class="card" href="hundred-dollar-test.html"><h4>100-Dollar Test</h4><p>A fast, participatory way to surface relative priorities.</p></a>
+      <a class="card" href="dot-voting.html"><h4>Dot Voting</h4><p>A lightweight group prioritization exercise.</p></a>
+    </div>
+
+    <h2>Reference</h2>
+    <div class="card-grid">
+      <a class="card" href="glossary.html"><h4>Glossary of Terms</h4><p>Every term used across this guide, grouped by topic.</p></a>
+    </div>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

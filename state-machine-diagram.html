@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>State Machine Diagram | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Modeling Tools &middot; UML</span>
+      <h1>State Machine Diagram</h1>
+      <p class="subtitle">Every state an entity can be in, and exactly what event moves it to the next one.</p>
+    </header>
+
+    <p>A state machine diagram lists the possible <strong>states</strong> of an entity (such as a request or an application) and the <strong>events</strong> that trigger transitions between them. It's especially useful whenever an entity has a lifecycle with more than two or three statuses, since it forces every transition to be explicit.</p>
+
+    <div class="example">
+      <span class="label">Worked example &mdash; Renewal Request Lifecycle</span>
+      <div class="diagram-wrap">
+<img src="assets/img/state-machine-diagram.svg" alt="Renewal request lifecycle state machine" style="max-width:100%;height:auto">
+      </div>
+    </div>
+
+    <div class="callout takeaway">
+      <span class="label">When to use it</span>
+      <p>Whenever a requirement mentions "status" or "state" (approved, rejected, pending, expired, active&hellip;), draw the state machine before writing detailed logic. It's the fastest way to catch a missing transition &mdash; e.g. what happens to an "Approved" license when it later expires?</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="use-case-diagram.html">&larr; Use Case Diagram</a>
+      <a href="class-diagram.html">Next: Class Diagram &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

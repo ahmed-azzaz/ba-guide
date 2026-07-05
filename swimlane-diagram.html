@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Swimlane Diagram | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Modeling Tools</span>
+      <h1>Swimlane Diagram</h1>
+      <p class="subtitle">A process map with one extra dimension &mdash; who is responsible for each step &mdash; which is exactly what exposes where delays happen.</p>
+    </header>
+
+    <p>Also called a cross-functional flowchart. It keeps the same steps as a plain <a href="process-map.html">process map</a>, but arranges them into horizontal or vertical "lanes," one per role, team, or system. The formal notation for this is <strong>BPMN Pools &amp; Lanes</strong> &mdash; see <a href="bpmn.html">BPMN</a>.</p>
+
+    <h2>Why it matters</h2>
+    <p>A swimlane diagram makes <strong>hand-offs</strong> visible &mdash; the points where work crosses from one party to another. Hand-offs are frequently where delay accumulates, because each hand-off adds queueing time, a context switch, and a chance for miscommunication.</p>
+
+    <div class="example">
+      <span class="label">Worked example &mdash; License Renewal Process</span>
+      <div class="diagram-wrap">
+<img src="assets/img/swimlane-diagram.svg" alt="License renewal swimlane diagram" style="max-width:100%;height:auto">
+      </div>
+    </div>
+
+    <div class="callout takeaway">
+      <span class="label">Key idea</span>
+      <p>Every lane boundary crossed by an arrow is a hand-off. Counting hand-offs on a swimlane diagram is often the fastest way to spot where a process is likely to stall.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="process-map.html">&larr; Process Map</a>
+      <a href="activity-diagram.html">Next: Activity Diagram (UML) &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

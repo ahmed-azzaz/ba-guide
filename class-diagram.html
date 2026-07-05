@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class Diagram | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Modeling Tools &middot; UML</span>
+      <h1>Class Diagram</h1>
+      <p class="subtitle">The structural UML diagram closest to a data model &mdash; useful for a BA to read, even when an architect owns it.</p>
+    </header>
+
+    <p>A class diagram represents each class as a box with three compartments: <strong>name</strong>, <strong>attributes</strong>, and <strong>operations</strong>. Relationships between classes carry <strong>multiplicity</strong> (how many instances of one class relate to how many of another).</p>
+
+    <div class="example">
+      <span class="label">Worked example &mdash; License Renewal System</span>
+      <div class="diagram-wrap">
+<img src="assets/img/class-diagram.svg" alt="License Renewal System class diagram" style="max-width:100%;height:auto">
+      </div>
+    </div>
+
+    <div class="callout takeaway">
+      <span class="label">When a BA needs this</span>
+      <p>A Business Analyst usually doesn't own the class diagram, but reading it is essential for validating that the developers' data structures actually match the business rules captured in requirements and the <a href="data-model-erd.html">data model</a>.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="state-machine-diagram.html">&larr; State Machine Diagram</a>
+      <a href="component-diagram.html">Next: Component Diagram &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

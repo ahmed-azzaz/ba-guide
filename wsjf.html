@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WSJF | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Prioritization Techniques</span>
+      <h1>WSJF &mdash; Weighted Shortest Job First</h1>
+      <p class="subtitle">A SAFe/Agile technique that ranks work by economic value per unit of size, so small-but-valuable items rise above large ones.</p>
+    </header>
+
+    <p class="subtitle" style="max-width:100%"><strong>WSJF = (Business Value + Time Criticality + Risk Reduction) &divide; Job Size</strong></p>
+
+    <div class="example">
+      <span class="label">Worked example</span>
+      <table>
+        <tr><th>Feature</th><th>Value + Time + Risk (sum)</th><th>Job Size</th><th>WSJF</th></tr>
+        <tr><td>Online Payment</td><td>16</td><td>5</td><td>3.2</td></tr>
+        <tr><td>SMS Notifications</td><td>7</td><td>2</td><td><strong>3.5</strong></td></tr>
+        <tr><td>Analytics Dashboard</td><td>10</td><td>8</td><td>1.25</td></tr>
+      </table>
+      <p>SMS Notifications ranks first despite having the lowest raw benefit score, purely because its job size is so small.</p>
+    </div>
+
+    <div class="callout takeaway">
+      <span class="label">Key idea</span>
+      <p>WSJF deliberately rewards small, high-value work over large, high-value work &mdash; it optimizes for economic throughput, not for total value delivered. That makes it well suited to flow-based Agile delivery, where finishing more valuable items sooner beats starting one huge item early.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="kano.html">&larr; Kano Model</a>
+      <a href="cost-of-delay.html">Next: Cost of Delay &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

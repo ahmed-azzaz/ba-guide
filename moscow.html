@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MoSCoW | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Prioritization Techniques</span>
+      <h1>MoSCoW</h1>
+      <p class="subtitle">The simplest, most common way to sort a backlog into four buckets of obligation.</p>
+    </header>
+
+    <table>
+      <tr><th>Category</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td><strong>Must</strong> have</td><td>Non-negotiable for this release &mdash; often a legal, regulatory, or core-function requirement.</td><td>Submit renewal request, Insurance/Compliance check</td></tr>
+      <tr><td><strong>Should</strong> have</td><td>Important but not critical; the release can technically ship without it.</td><td>Online Payment</td></tr>
+      <tr><td><strong>Could</strong> have</td><td>Desirable if time and budget allow.</td><td>SMS Notifications</td></tr>
+      <tr><td><strong>Won't</strong> have (this time)</td><td>Explicitly out of scope for this release, to manage expectations.</td><td>Analytics Dashboard</td></tr>
+    </table>
+
+    <div class="callout takeaway">
+      <span class="label">Key idea</span>
+      <p>MoSCoW is fast and easy for stakeholders to understand, but it's coarse &mdash; it doesn't rank items within a category. Use it for a first pass, then a finer-grained technique like <a href="weighted-scoring.html">Weighted Scoring</a> or <a href="wsjf.html">WSJF</a> to order the "Must" and "Should" items against each other.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="prioritization-overview.html">&larr; Overview &amp; Comparison</a>
+      <a href="value-effort.html">Next: Value vs Effort &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

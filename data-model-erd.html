@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Data Model (ERD) | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Modeling Tools</span>
+      <h1>Data Model (Entity-Relationship Diagram)</h1>
+      <p class="subtitle">Entities, their attributes, and the relationships between them &mdash; the backbone of shared understanding between business and technical teams.</p>
+    </header>
+
+    <h2>Core notation</h2>
+    <ul class="plain">
+      <li><strong>PK (Primary Key)</strong> &mdash; the attribute that uniquely identifies each record of an entity.</li>
+      <li><strong>FK (Foreign Key)</strong> &mdash; an attribute that references the primary key of another entity, forming the relationship.</li>
+      <li><strong>Cardinality</strong> &mdash; how many instances of one entity relate to how many of another, usually drawn with "crow's-foot" notation.</li>
+    </ul>
+
+    <div class="example">
+      <span class="label">Worked example &mdash; License Renewal System</span>
+      <div class="diagram-wrap">
+<img src="assets/img/data-model-erd.svg" alt="License Renewal System entity-relationship diagram" style="max-width:100%;height:auto">
+      </div>
+    </div>
+
+    <h2>Three levels of a data model</h2>
+    <table>
+      <tr><th>Level</th><th>Contains</th></tr>
+      <tr><td><strong>Conceptual</strong></td><td>The main business entities only (e.g. Establishment, License, Program) &mdash; no attributes or keys yet.</td></tr>
+      <tr><td><strong>Logical</strong></td><td>Entities with their attributes and keys, independent of any specific database technology.</td></tr>
+      <tr><td><strong>Physical</strong></td><td>Actual tables in a specific database engine, with data types and constraints.</td></tr>
+    </table>
+
+    <h2>Cardinality types</h2>
+    <ul class="plain">
+      <li><strong>One-to-One</strong> &mdash; a single record in one entity relates to exactly one record in another.</li>
+      <li><strong>One-to-Many</strong> &mdash; a single record relates to many records in another entity (e.g. one Establishment holds many Licenses).</li>
+      <li><strong>Many-to-Many</strong> &mdash; resolved with a junction (linking) table that breaks the relationship into two one-to-many relationships.</li>
+    </ul>
+
+    <div class="callout takeaway">
+      <span class="label">Key idea</span>
+      <p>A Business Analyst typically works at the conceptual and logical levels. Cardinality is a business-rule decision (can one Establishment really hold more than one License at a time?), not a technical one &mdash; it should be confirmed with the business, not assumed from the data.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="deployment-diagram.html">&larr; Deployment Diagram</a>
+      <a href="prioritization-overview.html">Next: Prioritization Overview &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

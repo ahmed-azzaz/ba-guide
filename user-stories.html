@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Stories | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Deliverables</span>
+      <h1>User Stories</h1>
+      <p class="subtitle">A detailed user-story template &mdash; role/goal/benefit statement, steps, field specification, business rules, eligibility, restrictions, and Given/When/Then scenarios &mdash; with one worked example from the License Renewal System.</p>
+    </header>
+
+    <h2>Anatomy of a user story</h2>
+    <p>A user story states a need from the user's point of view in one sentence, then backs it with acceptance criteria and enough detail to build and test it:</p>
+    <div class="callout">
+      <span class="label">The story sentence</span>
+      <p><strong>As a</strong> &lt;role&gt;, <strong>I want</strong> &lt;goal&gt;, <strong>so that</strong> &lt;benefit&gt;.</p>
+    </div>
+    <p>A good story follows <strong>INVEST</strong>: <em>Independent, Negotiable, Valuable, Estimable, Small, Testable</em>. Acceptance criteria are written as <strong>Given / When / Then</strong> scenarios &mdash; one for the happy path and one for each error or rule.</p>
+
+    <h2>Template structure</h2>
+    <p>Each story in this template carries the same sections:</p>
+    <table>
+      <tr><th>Section</th><th>Purpose</th></tr>
+      <tr><td>As / I want / So that</td><td>The one-sentence story: role, goal, benefit.</td></tr>
+      <tr><td>Steps</td><td>The essential steps the user takes to complete the story.</td></tr>
+      <tr><td>Fields</td><td>Every field on the screen: type, data type, mandatory, format, default, validation.</td></tr>
+      <tr><td>Business Rules</td><td>Constraints that must always hold (where applicable).</td></tr>
+      <tr><td>Eligibility Checks</td><td>Who is permitted to perform the story, and over what scope.</td></tr>
+      <tr><td>Restrictions</td><td>Limits on the behaviour (read-only, single-action, etc.).</td></tr>
+      <tr><td>Scenarios</td><td>Given/When/Then acceptance criteria &mdash; success and every error path.</td></tr>
+    </table>
+
+    <hr style="border-color:var(--border);margin:36px 0">
+
+    <!-- ============ WORKED EXAMPLE ============ -->
+    <h2>Worked example &mdash; Submit New Renewal Request</h2>
+    <div class="callout">
+      <span class="label">Story</span>
+      <p><strong>As an</strong> Establishment Representative, <strong>I want to</strong> submit a new license renewal request, <strong>so that</strong> the licensing administration can review and issue it.</p>
+    </div>
+
+    <h3>Steps</h3>
+    <ol class="plain">
+      <li>Open <strong>Licensing &rarr; Add New Request</strong>.</li>
+      <li>Fill the form fields below.</li>
+      <li>Click <strong>Save &amp; Submit</strong> (status &rarr; Pending Review), or <strong>Cancel</strong> to discard.</li>
+    </ol>
+
+    <div class="example">
+      <span class="label">Fields &mdash; Request Form</span>
+      <table>
+        <tr><th>Field</th><th>Field type</th><th>Data type</th><th>Mandatory</th><th>Max/Format</th><th>Default</th><th>Validation Rules</th></tr>
+        <tr><td>License</td><td>Dropdown</td><td>String</td><td>&#10003;</td><td>&mdash;</td><td>User's license(s)</td><td>Must be within the establishment's scope.</td></tr>
+        <tr><td>License Type</td><td>Display</td><td>String</td><td>&mdash;</td><td>&le;120</td><td>From license</td><td>Read-only.</td></tr>
+        <tr><td>Commercial Registration</td><td>Display</td><td>String</td><td>&mdash;</td><td>&mdash;</td><td>From establishment</td><td>Read-only.</td></tr>
+        <tr><td>Requested Duration</td><td>Radio: 1 yr / 2 yr / 3 yr</td><td>Enum</td><td>&#10003;</td><td>&mdash;</td><td>&mdash;</td><td>Required selection.</td></tr>
+        <tr><td>Notes / Justification</td><td>Text Area</td><td>Text</td><td>&mdash;</td><td>&le;1000</td><td>&mdash;</td><td>Optional.</td></tr>
+        <tr><td>Attachment</td><td>File</td><td>File</td><td>&#10003;</td><td>&le;10 MB</td><td>&mdash;</td><td>Allowed types: PDF/JPG/PNG (required documents).</td></tr>
+        <tr><td>Save &amp; Submit</td><td>Button</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>Triggers validations &amp; submit.</td></tr>
+        <tr><td>Cancel</td><td>Button</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>Return without saving.</td></tr>
+      </table>
+    </div>
+
+    <h3>Business Rules <span class="tag">important</span></h3>
+    <ul class="plain">
+      <li><strong>No renewal if fees unpaid:</strong> cannot submit a renewal if outstanding fees exist from prior periods.</li>
+      <li><strong>No renewal beyond grace period:</strong> if the license has been expired beyond the allowed grace window, it cannot be renewed &mdash; a new license application is required.</li>
+      <li><strong>Eligibility must pass:</strong> commercial registration must be active and the quality inspection must be passed.</li>
+    </ul>
+
+    <h3>Eligibility Checks</h3>
+    <ul class="plain">
+      <li>User has role <strong>Establishment Representative</strong> for the chosen establishment.</li>
+    </ul>
+
+    <h3>Restrictions</h3>
+    <ul class="plain">
+      <li>One pending renewal request at a time per license.</li>
+      <li>Attachment is required (mandatory supporting documents).</li>
+    </ul>
+
+    <h3>Scenarios</h3>
+    <ul class="plain">
+      <li><strong>Scenario 1 &mdash; Successful submit.</strong> Given all mandatory fields are valid and business rules pass, when the representative clicks Save &amp; Submit, then the system creates the request with status <em>Pending Review</em> and shows a success message.</li>
+      <li><strong>Scenario 2 &mdash; Mandatory field missing.</strong> When License, Requested Duration, or Attachment is empty, then block submit and show inline error: &ldquo;This field is required.&rdquo;</li>
+      <li><strong>Scenario 3 &mdash; Cancel form.</strong> When the representative clicks Cancel, then the form closes without saving.</li>
+      <li><strong>Scenario 4 &mdash; Invalid (Eligibility/Rules):</strong>
+        <ul>
+          <li>Fees unpaid &rarr; &ldquo;Cannot renew until all outstanding fees are paid.&rdquo;</li>
+          <li>Expired beyond grace &rarr; &ldquo;The license is expired beyond the grace period; a new license application is required.&rdquo;</li>
+          <li>Compliance failed &rarr; &ldquo;The establishment does not meet the eligibility requirements (registration/quality).&rdquo;</li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="callout takeaway">
+      <span class="label">Key idea</span>
+      <p>A user story is not just the one-sentence role/goal/benefit &mdash; at delivery level it carries the field specification, business rules, eligibility, restrictions, and Given/When/Then scenarios. Writing the error scenarios is what turns a vague ask into something a developer can build and a tester can verify against.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="brd.html">&larr; Business Requirements Document (BRD)</a>
+      <a href="context-diagram.html">Next: Context Diagram &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

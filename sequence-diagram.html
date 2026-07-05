@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sequence Diagram (UML) | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Modeling Tools</span>
+      <h1>Sequence Diagram (UML)</h1>
+      <p class="subtitle">The go-to diagram for integration work: it shows the exact order that messages are exchanged between systems over time.</p>
+    </header>
+
+    <p>A sequence diagram reads left to right as participants and top to bottom as time. Its core notation:</p>
+    <ul class="plain">
+      <li><strong>Lifelines</strong> &mdash; the vertical dashed line under each participant, representing its existence over time.</li>
+      <li><strong>Messages</strong> &mdash; solid arrows for calls/requests, dashed arrows for returns/responses.</li>
+      <li><strong>Activation bars</strong> &mdash; the narrow rectangle on a lifeline showing when that participant is actively processing.</li>
+      <li><strong>Synchronous vs asynchronous</strong> &mdash; a synchronous call waits for a response before continuing; an asynchronous call does not.</li>
+    </ul>
+
+    <div class="example">
+      <span class="label">Worked example &mdash; Eligibility Check During Renewal</span>
+      <div class="diagram-wrap">
+<img src="assets/img/sequence-diagram.svg" alt="Eligibility check sequence diagram" style="max-width:100%;height:auto">
+      </div>
+    </div>
+
+    <div class="callout takeaway">
+      <span class="label">When to use it</span>
+      <p>For integration work, a sequence diagram is more precise than a <a href="context-diagram.html">context diagram</a> because it specifies the exact order of request/response calls across each boundary &mdash; including timing, whether each call is synchronous or asynchronous, and what happens on an error response.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="activity-diagram.html">&larr; Activity Diagram (UML)</a>
+      <a href="bpmn.html">Next: BPMN &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

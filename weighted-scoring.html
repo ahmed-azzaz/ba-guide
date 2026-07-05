@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weighted Scoring | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Prioritization Techniques</span>
+      <h1>Weighted Scoring</h1>
+      <p class="subtitle">Score every item against a custom set of criteria, each with its own weight, so the ranking reflects what actually matters for this project.</p>
+    </header>
+
+    <div class="example">
+      <span class="label">Worked example</span>
+      <p>Criteria and weights: <strong>Business Value</strong> 40% &middot; <strong>Compliance</strong> 35% &middot; <strong>Cost</strong> 25%.</p>
+      <p>The Insurance/Compliance Check feature ranks near the top under this weighting &mdash; not because it has the highest raw business value, but because the Compliance weight (35%) is high enough to outweigh Online Payment's advantage on the Business Value criterion.</p>
+    </div>
+
+    <div class="callout takeaway">
+      <span class="label">Key idea</span>
+      <p>Weighted Scoring is the most flexible technique here because the criteria and weights are chosen deliberately for the project at hand &mdash; a regulated public-sector project might weight Compliance heavily, while a consumer app might weight User Delight heavily instead. The trade-off is that it takes more upfront agreement to set the weights than a simpler technique like <a href="moscow.html">MoSCoW</a>.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="cost-of-delay.html">&larr; Cost of Delay</a>
+      <a href="hundred-dollar-test.html">Next: 100-Dollar Test &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

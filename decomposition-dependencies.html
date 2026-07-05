@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decomposition & Dependency Mapping | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Foundations</span>
+      <h1>Decomposition &amp; Dependency Mapping</h1>
+      <p class="subtitle">The technique that turns a large, tangled problem into a set of manageable, connected pieces &mdash; this is where most complexity actually lives.</p>
+    </header>
+
+    <h2>Functional decomposition</h2>
+    <p>Split a large business area into <strong>domains</strong> (broad areas of responsibility) and then into <strong>capabilities</strong> (specific things the business needs to be able to do). This makes a sprawling problem reviewable in pieces instead of all at once.</p>
+
+    <div class="example">
+      <span class="label">Worked example</span>
+      <p>A license-renewal system decomposes into domains such as <em>Application Intake</em>, <em>Eligibility &amp; Compliance Checking</em>, <em>Payment</em>, and <em>Notifications</em>. Each domain then breaks down into capabilities &mdash; for example, Eligibility &amp; Compliance Checking includes "verify active commercial registration," "verify quality inspection results," and "verify social-insurance subscription status."</p>
+    </div>
+
+    <h2>Dependency mapping</h2>
+    <p>Once the domains and capabilities are identified, make every <strong>dependency</strong> between them explicit rather than assumed. Typical tools for this:</p>
+    <ul class="plain">
+      <li><strong>Process maps</strong> &mdash; show which capability must complete before another can start.</li>
+      <li><strong>A data model</strong> &mdash; shows which domain owns which data, and where other domains merely consume it.</li>
+      <li><strong>A communication/integration plan</strong> &mdash; lists every external system touchpoint and the data crossing it.</li>
+    </ul>
+
+    <h3>Related concepts</h3>
+    <table>
+      <tr><th>Term</th><th>Meaning</th></tr>
+      <tr><td>Integration point / touchpoint</td><td>A place where the system exchanges data with another system or external entity.</td></tr>
+      <tr><td>Data ownership</td><td>Which domain or system is the authoritative source for a given piece of data.</td></tr>
+      <tr><td>Boundary</td><td>Where one domain, system, or process ends and another begins &mdash; and what gets validated at that line.</td></tr>
+      <tr><td>Data mapping</td><td>The explicit correspondence between a field in one system and the equivalent field in another.</td></tr>
+    </table>
+
+    <div class="callout takeaway">
+      <span class="label">Key idea</span>
+      <p>Decomposition plus dependency mapping is where complexity actually gets tamed. Without it, "complex requirements" stay complex; with it, they become a set of small, connected, individually-understandable pieces.</p>
+    </div>
+
+    <p>See the <a href="context-diagram.html">Context Diagram</a> for how to visualize a system's boundary and external touchpoints, and the <a href="data-model-erd.html">Data Model (ERD)</a> page for modeling data ownership formally.</p>
+
+    <nav class="page-links">
+      <a href="stakeholder-analysis.html">&larr; Stakeholder Analysis</a>
+      <a href="validation-verification.html">Next: Validation vs Verification &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Requirements Document (BRD) | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Deliverables</span>
+      <h1>Business Requirements Document (BRD)</h1>
+      <p class="subtitle">A use-case-driven BRD template for digital systems &mdash; the format that documents each system feature as a full use-case specification, plus its data fields.</p>
+    </header>
+
+    <h2>What this template is</h2>
+    <p>This is a <strong>use-case-driven BRD</strong>: a business requirements document that captures the need for a digital system and then breaks it down into individual <em>use cases</em>, each specified in a standard table (users, description, pre-conditions, main flow, alternative flow, business rules, assumptions) and backed by a <em>data-and-fields</em> table. It is the format used for internal platform projects where each requirement maps to a concrete screen or process.</p>
+
+    <div class="callout takeaway">
+      <span class="label">BRD vs FRD vs SRS</span>
+      <p>
+        <strong>BRD</strong> answers <em>what does the business need and why</em> (business language).<br>
+        <strong>FRD</strong> (Functional Requirements Document) answers <em>what must the system do</em> to meet the BRD.<br>
+        <strong>SRS</strong> (Software Requirements Specification) answers <em>how the software must behave</em> in detail, including non-functional requirements.<br>
+        This template sits between a classic BRD and an FRD: it states the business need <em>and</em> specifies each use case's behaviour and fields, so business and delivery teams share one reference.
+      </p>
+    </div>
+
+    <h2>Standard document structure</h2>
+    <p>Every document built from this template follows the same running order:</p>
+    <table>
+      <tr><th>#</th><th>Section</th><th>Purpose</th></tr>
+      <tr><td>1</td><td>Cover &amp; Document Information</td><td>Title, version, date, and the version-history change log.</td></tr>
+      <tr><td>2</td><td>Introduction</td><td>The business need the system addresses and the goals it must achieve.</td></tr>
+      <tr><td>3</td><td>User Types</td><td>Every category of user/actor, with a definition.</td></tr>
+      <tr><td>4</td><td>Usage Paths</td><td>The end-to-end flows (as swimlane diagrams) the requests travel through.</td></tr>
+      <tr><td>5</td><td>Use Case Summary</td><td>A one-line index of every use case, with its code and users.</td></tr>
+      <tr><td>6</td><td>Use Case Specifications</td><td>One detailed specification table per use case &mdash; the core of the document.</td></tr>
+      <tr><td>7</td><td>Service Data &amp; Fields</td><td>Per use case, the fields, their type, validation, and business rule.</td></tr>
+    </table>
+
+    <p>The sections below show each part filled in with this guide's running example &mdash; a <strong>License Renewal System</strong> (an online platform that receives license renewal requests from establishments, verifies eligibility and compliance with external bodies, collects fees electronically, and issues the renewed license).</p>
+
+    <h2>1. Document Information (version history)</h2>
+    <div class="example">
+      <span class="label">Example</span>
+      <table>
+        <tr><th>Version</th><th>Change</th><th>Editor</th><th>Date</th><th>Notes</th></tr>
+        <tr><td>1.0</td><td>Create</td><td>&mdash;</td><td>2025-07-14</td><td>Initial creation of the License Renewal requirements document.</td></tr>
+        <tr><td>1.1</td><td>Update</td><td>&mdash;</td><td>2025-07-31</td><td>Added national ID to request creation; report-printing permissions; added license types to the served-programs lists.</td></tr>
+      </table>
+    </div>
+
+    <h2>2. Introduction</h2>
+    <div class="example">
+      <span class="label">Example</span>
+      <p>This document defines the business requirements (BRD) for the License Renewal System of the licensing administration. It documents all procedures and services for receiving and processing license renewal requests from training establishments, verifying eligibility and compliance with external bodies, collecting renewal fees electronically, and issuing the renewed license. The system is a single, central interface that unifies all channels through which establishments submit and follow up their renewals and routes each request to the relevant internal department for review or decision.</p>
+      <p>The document is prepared to ensure: clarity of requirements from the user and management perspective; reduced variance between implementation parties; an improved applicant experience with simpler procedures; and decision support based on unified performance indicators and reports.</p>
+    </div>
+
+    <h2>3. User Types</h2>
+    <div class="example">
+      <span class="label">Example</span>
+      <table>
+        <tr><th>#</th><th>User</th><th>Definition</th></tr>
+        <tr><td>1</td><td>Establishment representative</td><td>Owner or manager of a training establishment registered in the licensing portal, who submits renewal requests.</td></tr>
+        <tr><td>2</td><td>Licensing officer (first level)</td><td>Receives renewal requests, reviews the documents, and either replies or routes them to the relevant team.</td></tr>
+        <tr><td>3</td><td>Compliance reviewer</td><td>Handles eligibility/compliance checks that need advanced review; escalates where required.</td></tr>
+        <tr><td>4</td><td>Quality inspection team</td><td>Verifies the establishment's quality-inspection requirements as part of eligibility.</td></tr>
+        <tr><td>5</td><td>System</td><td>Performs automated verifications with external bodies, notifications, and automatic closures.</td></tr>
+        <tr><td>6</td><td>General supervisor</td><td>System administrator authorised to manage user permissions and reports and to monitor performance.</td></tr>
+      </table>
+    </div>
+
+    <h2>4. Usage Paths</h2>
+    <p>Each request follows a defined path across responsibility lanes &mdash; a <a href="swimlane-diagram.html">swimlane diagram</a> is the standard way to show it. Two paths exist in the example.</p>
+
+    <div class="example">
+      <span class="label">Renewal &amp; review path</span>
+      <div class="diagram-wrap">
+<img src="assets/img/brd-renewal-path.svg" alt="Renewal and review swimlane path" style="max-width:100%;height:auto">
+      </div>
+    </div>
+
+    <div class="example">
+      <span class="label">Fee payment path</span>
+      <div class="diagram-wrap">
+<img src="assets/img/brd-payment-path.svg" alt="Fee payment swimlane path" style="max-width:100%;height:auto">
+      </div>
+    </div>
+
+    <h2>5. Use Case Summary</h2>
+    <div class="example">
+      <span class="label">Example</span>
+      <table>
+        <tr><th>Code</th><th>Use Case</th><th>Users</th><th>Description</th></tr>
+        <tr><td>LR-01</td><td>Submit a renewal request</td><td>Establishment representative</td><td>Submit an online license renewal request with the required details and supporting documents.</td></tr>
+        <tr><td>LR-01-1</td><td>Inquiry on renewal request status</td><td>Establishment representative</td><td>Check the status of renewal requests the user has submitted.</td></tr>
+        <tr><td>LR-02</td><td>Verify eligibility &amp; compliance</td><td>Licensing officer, System</td><td>Verify commercial registration, quality inspection, and insurance/compliance with external bodies.</td></tr>
+        <tr><td>LR-03</td><td>Electronic fee payment</td><td>Establishment representative, System</td><td>Pay the renewal fees electronically and confirm payment.</td></tr>
+        <tr><td>LR-04</td><td>Automatic closure after no response</td><td>System</td><td>Auto-close a request when the applicant does not respond to a correction request within 72 hours.</td></tr>
+        <tr><td>LR-05</td><td>Send automatic notifications</td><td>System</td><td>Send automatic notifications on request events (create, transfer, correction, approve, reject).</td></tr>
+        <tr><td>LR-06</td><td>Generate statistical &amp; operational reports</td><td>Supervisor, Dept. managers, GM / Deputy</td><td>Review performance and renewal reports periodically or in real time.</td></tr>
+      </table>
+    </div>
+
+    <h2>6. Use Case Specification &mdash; the template</h2>
+    <p>Every use case is documented in this same table. Copy it as the blank template:</p>
+    <div class="example">
+      <span class="label">Blank template</span>
+      <table>
+        <tr><th>Field</th><th>What goes here</th></tr>
+        <tr><td>Procedure Code</td><td>Unique code (e.g. LR-01).</td></tr>
+        <tr><td>Use Case Name</td><td>Short name of the use case.</td></tr>
+        <tr><td>Users</td><td>The actors who perform or trigger it.</td></tr>
+        <tr><td>Description</td><td>One or two sentences on what it does.</td></tr>
+        <tr><td>Related Use Cases</td><td>Any use case this one includes or depends on.</td></tr>
+        <tr><td>Pre-conditions (workflow start requirements)</td><td>What must be true before the flow can start.</td></tr>
+        <tr><td>Trigger</td><td>The event or intent that starts the use case.</td></tr>
+        <tr><td>Main Flow</td><td>The numbered happy-path steps.</td></tr>
+        <tr><td>Alternative Flow</td><td>Exceptions, errors, and validation branches.</td></tr>
+        <tr><td>Post-conditions</td><td>The state of the system after the flow completes.</td></tr>
+        <tr><td>Business Rules</td><td>Constraints that always hold for this use case.</td></tr>
+        <tr><td>Assumptions</td><td>Things taken to be true (integrations, environment).</td></tr>
+        <tr><td>Design Link</td><td>Link to the screen design (e.g. Figma).</td></tr>
+      </table>
+    </div>
+
+    <div class="example">
+      <span class="label">Filled example &mdash; LR-01 &middot; Submit a renewal request</span>
+      <table>
+        <tr><th>Field</th><th>Value</th></tr>
+        <tr><td>Procedure Code</td><td>LR-01</td></tr>
+        <tr><td>Use Case Name</td><td>Submit a renewal request</td></tr>
+        <tr><td>Users</td><td>Establishment representative</td></tr>
+        <tr><td>Description</td><td>Enables the establishment to submit an online license renewal request containing the license details and supporting documents.</td></tr>
+        <tr><td>Related Use Cases</td><td>LR-02 (Verify eligibility &amp; compliance), LR-03 (Electronic fee payment)</td></tr>
+        <tr><td>Pre-conditions</td><td>Representative is logged into the licensing portal; the establishment holds an existing license that is eligible for renewal.</td></tr>
+        <tr><td>Trigger</td><td>The establishment's license is approaching expiry and needs to be renewed.</td></tr>
+        <tr><td>Main Flow</td><td>
+          1. Representative opens the licensing portal.<br>
+          2. Selects "Renew license".<br>
+          3. An electronic form with the required fields is shown.<br>
+          4. Representative confirms/fills: Commercial registration, License number, Establishment name (all auto-filled), National ID, Mobile, Email, License type, Request title, Notes, Attachments (optional).<br>
+          5. Clicks "Submit request".<br>
+          6. System generates a reference number and shows "Your request was received successfully".<br>
+          7. Request moves to "New" and appears on the licensing officer queue.
+        </td></tr>
+        <tr><td>Alternative Flow</td><td>
+          &bull; Missing required field &rarr; alert.<br>
+          &bull; No license selected &rarr; submission not allowed.<br>
+          &bull; A required field left empty &rarr; immediate "cannot submit" alert.<br>
+          &bull; Representative tries to exit before saving &rarr; warning.<br>
+          &bull; Attachments exceed the maximum of 3 &rarr; alert.
+        </td></tr>
+        <tr><td>Post-conditions</td><td>Applicant is notified with the request number; request is set to "New" and auto-routed to the licensing officer queue.</td></tr>
+        <tr><td>Business Rules</td><td>Commercial registration is auto-populated from the establishment record and cannot be edited; a maximum of 3 attachments; the request cannot be edited after submission.</td></tr>
+        <tr><td>Assumptions</td><td>Integrations exist with the commercial registry and external bodies to retrieve establishment data; the browser fully supports the form; the system validates email and mobile.</td></tr>
+        <tr><td>Design Link</td><td>Figma &ndash; Licensing</td></tr>
+      </table>
+    </div>
+
+    <h2>7. Service Data &amp; Fields</h2>
+    <p>Each use case is followed by a table listing every field on its screen, using these columns: <strong>Field Name</strong>, <strong>Required</strong>, <strong>Validation</strong>, <strong>Type / Length</strong>, and <strong>Business Rule</strong>.</p>
+    <div class="example">
+      <span class="label">Filled example &mdash; fields for LR-01</span>
+      <table>
+        <tr><th>Field Name</th><th>Required</th><th>Validation</th><th>Type / Length</th><th>Business Rule</th></tr>
+        <tr><td>Request Number</td><td>Yes</td><td>&mdash;</td><td>&mdash;</td><td>Auto-generated on creation.</td></tr>
+        <tr><td>License Number</td><td>Yes</td><td>Display</td><td>&mdash;</td><td>Auto-filled from the establishment record.</td></tr>
+        <tr><td>Commercial Registration</td><td>Yes</td><td>Display</td><td>Numeric</td><td>Auto-filled and not editable.</td></tr>
+        <tr><td>Establishment Name</td><td>Yes</td><td>Display</td><td>Text</td><td>Auto-filled from the establishment record.</td></tr>
+        <tr><td>User Type</td><td>Yes</td><td>Display</td><td>List</td><td>Establishment / Representative.</td></tr>
+        <tr><td>National ID (representative)</td><td>Yes</td><td>Input</td><td>Numeric</td><td>Auto-filled when logged in; validated.</td></tr>
+        <tr><td>Mobile</td><td>Yes</td><td>Input</td><td>Numeric</td><td>Auto-filled from the account; validated.</td></tr>
+        <tr><td>Email</td><td>Yes</td><td>Input</td><td>Text</td><td>Auto-filled from the account; validated.</td></tr>
+        <tr><td>License Type</td><td>Yes</td><td>Input</td><td>List</td><td>Training program license, Establishment license, Branch license, Trainer license.</td></tr>
+        <tr><td>Request Title</td><td>Yes</td><td>Input</td><td>Text</td><td>&mdash;</td></tr>
+        <tr><td>Notes / Description</td><td>No</td><td>Input</td><td>Text</td><td>&mdash;</td></tr>
+        <tr><td>Attachments</td><td>No</td><td>Input</td><td>File</td><td>Up to 3 files.</td></tr>
+        <tr><td>Creation Date</td><td>Yes</td><td>Auto</td><td>Date</td><td>Recorded automatically.</td></tr>
+        <tr><td>Last Modified Date</td><td>Yes</td><td>Auto</td><td>Date</td><td>Updated on every change.</td></tr>
+        <tr><td>Request Status</td><td>Yes</td><td>Auto</td><td>Text</td><td>New / Under Review / Awaiting Correction / Approved / Rejected.</td></tr>
+        <tr><td>Current Department</td><td>Yes</td><td>Auto</td><td>Text</td><td>Depends on the stage (Licensing / Compliance / Quality).</td></tr>
+        <tr><td>Last User</td><td>No</td><td>Auto</td><td>Text</td><td>Shows the last user who handled the request.</td></tr>
+      </table>
+    </div>
+
+    <div class="callout takeaway">
+      <span class="label">Key idea</span>
+      <p>In this template the requirement <em>is</em> the use case. Each feature is fully specified once &mdash; users, flows, rules, and fields together &mdash; so the same document serves the business (what &amp; why), the developers (behaviour &amp; fields), and the testers (flows become test cases). Keep the introduction solution-neutral, but let every use case be concrete and screen-level.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="traceability-rtm.html">&larr; Traceability &amp; RTM</a>
+      <a href="user-stories.html">Next: User Stories &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>

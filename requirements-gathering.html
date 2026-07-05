@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Requirements Gathering | BA Reference Guide</title>
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<button id="navToggle" class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="content">
+    <header class="topbar">
+      <span class="eyebrow">Foundations</span>
+      <h1>Requirements Gathering</h1>
+      <p class="subtitle">A 5-step approach for turning a complex, ambiguous request into requirements that are structured, traceable, and testable.</p>
+    </header>
+
+    <div class="callout takeaway">
+      <span class="label">Key idea</span>
+      <p>Gathering complex requirements is not <em>collection</em> &mdash; it is <em>structuring</em>. The goal is to turn chaos into something clear, traceable, and testable.</p>
+    </div>
+
+    <h2>The 5 steps</h2>
+    <ol class="plain">
+      <li>
+        <strong>Frame the context and identify stakeholders.</strong>
+        Establish the business context and complete a stakeholder identification pass before anything else. Produce a stakeholder map at the very start of the engagement &mdash; see <a href="stakeholder-analysis.html">Stakeholder Analysis</a>.
+      </li>
+      <li>
+        <strong>Use more than one elicitation technique.</strong>
+        Combine workshops, interviews, document and policy analysis, and decision tables for existing complex rules. No single technique surfaces everything on its own.
+      </li>
+      <li>
+        <strong>Decompose and map dependencies &mdash; the core of complexity.</strong>
+        Break the problem into domains and capabilities, then make dependencies explicit (process maps, a data model, a communication/integration plan). See <a href="decomposition-dependencies.html">Decomposition &amp; Dependency Mapping</a>.
+      </li>
+      <li>
+        <strong>Manage conflicts with objective prioritization and traceability.</strong>
+        Resolve competing requirements using objective criteria (business value, regulatory risk, technical dependency) rather than whoever asks loudest, and keep every requirement traceable through a <a href="traceability-rtm.html">Requirements Traceability Matrix (RTM)</a>.
+      </li>
+      <li>
+        <strong>Validate incrementally, in batches.</strong>
+        Use iterative validation &mdash; reviews, prototypes/wireframes, and testable acceptance criteria &mdash; so ambiguity surfaces early. The goal is to fail early and fail cheap rather than discover gaps during UAT. See <a href="validation-verification.html">Validation vs Verification</a>.
+      </li>
+    </ol>
+
+    <div class="example">
+      <span class="label">Worked example</span>
+      <p><strong>Reconciling conflicting policy documents into a rule engine.</strong> A set of overlapping policy documents needed to be turned into a single, coherent rule engine. Working directly with policy owners established the exact intent of each rule, after which the rules were captured in a decision table with clear pass/fail criteria, so the engine's outputs could be defended against any policy audit. Result: faster, more defensible rule decisions and fewer surprises during UAT reviews.</p>
+    </div>
+
+    <div class="example">
+      <span class="label">Worked example</span>
+      <p><strong>Coordinating requirements across multiple external bodies.</strong> A service depended on several external entities &mdash; a social insurance body, a professional accreditation body, and a quality/compliance body &mdash; each with its own data format. Requirements and data mapping were captured per entity, and transformation rules were defined at every touchpoint so bad data would not propagate silently. The hardest part was not any single API &mdash; it was aligning four different entities on data ownership and error handling.</p>
+    </div>
+
+    <nav class="page-links">
+      <a href="index.html">&larr; Home</a>
+      <a href="stakeholder-analysis.html">Next: Stakeholder Analysis &rarr;</a>
+    </nav>
+  </main>
+</div>
+<script src="assets/js/nav-data.js"></script>
+<script src="assets/js/nav.js"></script>
+</body>
+</html>
